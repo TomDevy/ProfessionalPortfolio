@@ -64,7 +64,7 @@ const projects = [
     title: "OA Stores - E-commerce for Digital Arts & Materials",
     description: "An e-commerce website offering digital arts and creative materials for artists and enthusiasts.",
     image: "/oastores.jpg",
-    githubUrl: "", // Add link if you have the repo public
+    githubUrl: "", // Add link if you have the repo 
     liveUrl: "https://store.olamide.ng/"
   },
   {
