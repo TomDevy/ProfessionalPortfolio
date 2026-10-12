@@ -71,7 +71,7 @@ const projects = [
     title: "Blaze Brand Limited - Migration Agency Website",
     description: "An informational website providing guidance and services for individuals looking to migrate abroad.",
     image: "/blazebrandlimited.jpg",
-    githubUrl: "", // Add link if you have the repo public
+    githubUrl: "", // Add link if you have the repo 
     liveUrl: "https://blazebrandlimited.com"
   },
   {
