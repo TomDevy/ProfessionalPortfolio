@@ -61,15 +61,18 @@ export default function Testimonials() {
     setIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
 
   return (
-    <section className="py-16 bg-gray-100">
-      <div className="container text-center max-w-3xl mx-auto">
-        <h2 className="text-3xl font-bold mb-6">What People Say</h2>
+    <section className="py-20 sm:py-24">
+      <div className="container text-center max-w-3xl mx-auto px-6">
+        <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">
+          Testimonials
+        </p>
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-8">What People Say</h2>
         <motion.div
           key={index}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="bg-white p-6 rounded-xl shadow-lg"
+          className="bg-card border border-border p-8 rounded-xl shadow-sm"
         >
           <Image
             src={testimonials[index].image}
@@ -79,13 +82,13 @@ export default function Testimonials() {
             className="mx-auto rounded-full object-cover"
             style={{ aspectRatio: "1 / 1" }}
           />
-          <p className="text-lg mt-4 font-medium">
-            {testimonials[index].feedback}
+          <p className="text-base sm:text-lg mt-5 leading-relaxed text-muted-foreground">
+            &ldquo;{testimonials[index].feedback}&rdquo;
           </p>
-          <h4 className="text-xl font-semibold mt-3">
+          <h4 className="text-lg font-semibold mt-5">
             {testimonials[index].name}
           </h4>
-          <span className="text-gray-500">{testimonials[index].role}</span>
+          <span className="text-sm text-muted-foreground">{testimonials[index].role}</span>
         </motion.div>
 
         {/* Navigation buttons */}

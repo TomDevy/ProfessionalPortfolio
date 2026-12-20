@@ -1,106 +1,70 @@
 "use client";
-import React from "react";
+import React, { useMemo, useState } from "react";
 import { ProjectCard } from "../../components/sections/project-card";
 import { motion } from "framer-motion";
+import { DOMAINS, Domain, projects } from "../../data/projects";
 
-const projects = [
-  {
-    title: "Dootling - E-commerce marketplace",
-    description: "An e-commerce provider web application I collaboratively worked on.",
-    image: "/dootling.com.png",
-    githubUrl: "",
-    liveUrl: "https://dootling.com"
-  },
-  {
-    title: "Olamide - Personal Branding & Portfolio",
-    description: "A sleek, professional portfolio website designed to showcase personal brand identity and creative projects.",
-    image: "/olamide.ng.png",
-    githubUrl: "",
-    liveUrl: "https://olamide.ng"
-  },
-  {
-    title: "Cutest Photography - Professional Portfolio",
-    description: "A high-end photography portfolio featuring seamless gallery transitions and a modern booking interface.",
-    image: "/cutestphotography.png",
-    githubUrl: "",
-    liveUrl: "https://cutestphotography.com"
-  },
-  {
-    title: "Feathers",
-    description: "A performance-optimized landing page focused on high conversion rates and smooth user interactions for a brand design agency.",
-    image: "/feathers.png",
-    githubUrl: "",
-    liveUrl: "https://landingpage-7cks.vercel.app/"
-  },
-  {
-    title: "Vesspor - Real Estate Investment Platform",
-    description: "A modern platform enabling individuals to invest in real estate properties seamlessly.",
-    image: "/vesspor.jpg",
-    githubUrl: "", // Add link if you have the repo public, or leave empty
-    liveUrl: "https://vesspor.com"
-  },
-  {
-    title: "OA Academy - Digital Art Academy",
-    description: "An engaging platform for a digital artist's mentorship academy, featuring class schedules, resources, and curated sessions for aspiring creatives.",
-    image: "/OA Academy.jpeg",
-    githubUrl: "", // Add link if you have the repo public
-    liveUrl: "https://academy.olamide.ng/"
-  },
-  {
-    title: "All In One Home Inspections - Home inspection booking website",
-    description: "A modern website for a U.S.-based home inspection company, featuring online booking, service details, and a seamless user experience.",
-    image: "/All in One Home Inspection.jpeg",
-    githubUrl: "", // Add link if you have the repo 
-    liveUrl: "https://www.allinonehomeinspections.com/"
-  },
-  {
-    title: "Studio89 - Portfolio website for a digital painting studio",
-    description: "A classic portfolio/studio website for a US-based artist. With full custom CMS.",
-    image: "/studio89.png",
-    githubUrl: "",
-    liveUrl: "https://www.studio89.art/"
-  },
-  {
-    title: "OA Stores - E-commerce for Digital Arts & Materials",
-    description: "An e-commerce website offering digital arts and creative materials for artists and enthusiasts.",
-    image: "/oastores.jpg",
-    githubUrl: "",
-    liveUrl: "https://store.olamide.ng/"
-  },
-  {
-    title: "Blaze Brand Limited - Migration Agency Website",
-    description: "An informational website providing guidance and services for individuals looking to migrate abroad.",
-    image: "/blazebrandlimited.jpg",
-    githubUrl: "", // Add link if you have the repo 
-    liveUrl: "https://blazebrandlimited.com"
-  },
-  {
-    title: "Inkoret - E-commerce for sales of digital prints and portfolio showcase",
-    description: "A combo of an e-commerce website for purchasing digital arts and check the portfolio of a sterling digital artist.",
-    image: "/inkoret.jpg",
-    githubUrl: "", // Add link if you have the repo public
-    liveUrl: "https://inkoret.com"
-  }
-];
+type Filter = "All" | Domain;
 
 export default function Projects() {
+  const [filter, setFilter] = useState<Filter>("All");
+
+  const filtered = useMemo(
+    () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
+    [filter]
+  );
+
+  const filters: Filter[] = ["All", ...DOMAINS];
+
   return (
-    <div className="container px-12 py-12 md: px-6 py-6">
+    <div className="container px-6 py-12 md:py-16 mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="space-y-8"
+        className="space-y-10"
       >
-        <div className="space-y-4">
-          <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl">Projects</h1>
-          <p className="text-muted-foreground">
-            Here are some of my recent projects. Each one was engineered with attention to detail, functionality, and user experience.
+        <div className="max-w-3xl space-y-4">
+          <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+            Portfolio · 13 shipped projects · 7 industries
+          </p>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">Projects</h1>
+          <p className="text-muted-foreground text-lg leading-relaxed">
+            Five years of building for the web — marketplaces, e-commerce, editorial
+            studios, real estate, education, and professional services. Every project
+            here is live and engineered with attention to performance, detail, and the
+            people who use it.
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.title} {...project} index={index} />
+        <div className="flex flex-wrap gap-2">
+          {filters.map((item) => {
+            const active = filter === item;
+            const count =
+              item === "All"
+                ? projects.length
+                : projects.filter((p) => p.category === item).length;
+            return (
+              <button
+                key={item}
+                onClick={() => setFilter(item)}
+                className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-foreground text-background border-foreground"
+                    : "bg-background text-muted-foreground border-border hover:text-foreground hover:border-foreground/40"
+                }`}
+              >
+                {item}
+                <span className={`ml-2 text-xs ${active ? "text-background/70" : "text-muted-foreground/70"}`}>
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((project, index) => (
+            <ProjectCard key={project.title} {...project} index={index} compact />
           ))}
         </div>
       </motion.div>

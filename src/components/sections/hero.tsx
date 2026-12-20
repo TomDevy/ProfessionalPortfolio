@@ -2,7 +2,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { GithubIcon, LinkedinIcon } from "lucide-react";
+import { ArrowRight, Download, GithubIcon, LinkedinIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import * as framerMotion from "framer-motion";
 
@@ -19,34 +19,36 @@ const XLogo = ({ className }: { className?: string }) => (
   </svg>
 );
 
-//Code snippets with static coordinates to prevent hydration mismatch and layout shifts
+// Code snippets with static coordinates to prevent hydration mismatch and layout shifts
 const codeSnippets = [
-  { text: "function sayHello() { console.log('Hello, world!'); }", top: "12%", left: "5%", rotate: -5 },
-  { text: "const user = { name: 'Emmanuel', role: 'Frontend Engineer' };", top: "20%", right: "5%", rotate: 4 },
-  { text: "const fetchData = async () => { const res = await fetch('/api'); }", top: "40%", left: "2%", rotate: -3 },
-  { text: "for (let i = 0; i < 10; i++) { console.log(i); }", top: "60%", right: "2%", rotate: 6 },
-  { text: "<Hero title='Welcome to my Portfolio' />", top: "75%", left: "5%", rotate: -4 },
-  { text: "export const skills = ['React', 'Next.js', 'TypeScript'];", top: "85%", right: "5%", rotate: 2 },
+  { text: "function sayHello() { console.log('Hello, world!'); }", top: "12%", left: "4%", rotate: -5 },
+  { text: "const engineer = { name: 'Emmanuel', role: 'Frontend Engineer' };", top: "20%", right: "4%", rotate: 4 },
+  { text: "const fetchData = async () => { const res = await fetch('/api'); }", top: "42%", left: "2%", rotate: -3 },
+  { text: "for (let i = 0; i < 10; i++) { console.log(i); }", top: "62%", right: "2%", rotate: 6 },
+  { text: "<Hero title='Welcome to my Portfolio' />", top: "78%", left: "4%", rotate: -4 },
+  { text: "export const skills = ['React', 'Next.js', 'TypeScript'];", top: "88%", right: "4%", rotate: 2 },
 ];
 
-//Floating and pulsing animation variants
 const floatingAnimation = {
-  initial: { opacity: 0.35, y: 0 },
+  initial: { opacity: 0.3, y: 0 },
   animate: {
-    opacity: [0.35, 0.65, 0.35], // Increased pulsing range for better readability
-    y: [-5, 5, -5], // Floating effect
+    opacity: [0.3, 0.55, 0.3],
+    y: [-5, 5, -5],
     transition: { duration: 4, repeat: Infinity, ease: "easeInOut" },
   },
 };
 
 export default function Hero() {
   return (
-    <div className="relative w-full min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center py-12 text-center overflow-hidden bg-white text-black">
+    <div className="relative w-full min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center py-16 text-center overflow-hidden bg-background text-foreground">
+      {/* Subtle grid backdrop */}
+      <div className="absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] pointer-events-none" />
+
       {/* Scattered Code Background with Floating and Pulsing Effects */}
       {codeSnippets.map((snippet, index) => (
         <motion.span
           key={index}
-          className="absolute text-gray-400 text-xs sm:text-sm font-mono pointer-events-none select-none whitespace-nowrap"
+          className="hidden md:block absolute text-muted-foreground text-xs sm:text-sm font-mono pointer-events-none select-none whitespace-nowrap"
           style={{
             top: snippet.top,
             left: "left" in snippet ? snippet.left : undefined,
@@ -66,49 +68,67 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="relative z-10 space-y-6 max-w-3xl"
+        className="relative z-10 space-y-7 max-w-3xl px-6"
       >
-        <div className="space-y-4">
+        <div className="space-y-5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 backdrop-blur px-3 py-1 text-xs font-medium text-muted-foreground">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Available for select projects &amp; roles
+          </div>
+
           <Image
             src="/Emma-profile.webp"
-            alt="Profile"
+            alt="Emmanuel Agboola"
             width={128}
             height={128}
-            className="w-32 h-32 rounded-full mx-auto object-cover"
+            className="w-28 h-28 rounded-full mx-auto object-cover ring-4 ring-muted"
             priority
           />
-          <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl">
-            Hi, I'm Emmanuel Agboola
+
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            Frontend Engineer · 5+ Years · 7 Industries
+          </p>
+
+          <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl lg:text-6xl">
+            Hi, I&apos;m Emmanuel Agboola
           </h1>
-          <p className="text-xl text-muted-foreground">
-            I specialize in building high-performance, scalable web applications
-            that enhance user experience and drive business growth.
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            I build high-performance, scalable web applications that feel effortless —
+            five years of shipping production products across marketplaces, e-commerce,
+            real estate, education, creative studios, and more.
           </p>
         </div>
 
-        <div className="flex justify-center gap-4">
-          <Button variant="outline" asChild size="lg">
-            <Link href="/contact">Hire me</Link>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button size="lg" asChild>
+            <Link href="/project">
+              View my work
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
           </Button>
           <Button variant="outline" size="lg" asChild>
-            <Link href="/project">View My Work</Link>
+            <Link href="/contact">Hire me</Link>
+          </Button>
+          <Button variant="ghost" size="lg" asChild>
+            <a href="/Emmanuel_Agboola_CV1.pdf" download>
+              <Download className="mr-2 h-4 w-4" />
+              Résumé
+            </a>
           </Button>
         </div>
 
-        <Button variant="outline" size="lg" asChild>
-          <a href="/Emmanuel_Agboola_CV1.pdf" download>
-            Download Resume
-          </a>
-        </Button>
-
-        <div className="flex justify-center gap-4 pt-4">
+        <div className="flex justify-center gap-2 pt-2">
           <motion.a
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             href="https://github.com/TomDevy/"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg hover:bg-gray-100 transition"
+            aria-label="GitHub"
+            className="p-2.5 rounded-lg hover:bg-muted transition"
           >
             <GithubIcon className="w-5 h-5" />
           </motion.a>
@@ -119,7 +139,8 @@ export default function Hero() {
             href="https://www.linkedin.com/in/emmanuel-agboola-tom"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg hover:bg-gray-100 transition"
+            aria-label="LinkedIn"
+            className="p-2.5 rounded-lg hover:bg-muted transition"
           >
             <LinkedinIcon className="w-5 h-5" />
           </motion.a>
@@ -130,7 +151,8 @@ export default function Hero() {
             href="https://x.com/Tom_Agboola"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg hover:bg-gray-100 transition"
+            aria-label="X (Twitter)"
+            className="p-2.5 rounded-lg hover:bg-muted transition"
           >
             <XLogo className="w-5 h-5" />
           </motion.a>

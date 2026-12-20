@@ -1,89 +1,166 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ArrowRight, CheckCircle2, Download } from "lucide-react";
+import { experience, skillGroups, stats } from "../../data/profile";
+import { Button } from "../../components/ui/button";
 
 export default function About() {
   return (
-    <div className="container px-12 py-12 md: px-6 py-6">
+    <div className="container px-6 py-12 md:py-16 mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="prose prose-gray dark:prose-invert max-w-none"
+        className="space-y-16"
       >
-        <h1 className="text-4xl font-bold mb-6">About Me</h1>
-
-        <div className="grid md:grid-cols-2 gap-12">
-          <div className="space-y-6">
-            <section>
-              <h2 className="text-2xl font-semibold mb-3">Professional Summary</h2>
-              <p className="text-lg leading-relaxed">
-                I am a results-oriented <strong>Software Engineer</strong> with over 5 years of experience in crafting 
-                high-performance, scalable web applications. My focus is on delivering exceptional user experiences 
-                through technical excellence and strategic optimization.
+        {/* Intro */}
+        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 items-start">
+          <div className="space-y-5">
+            <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+              About me
+            </p>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+              Five years turning complex products into interfaces people love to use.
+            </h1>
+            <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
+              <p>
+                I&apos;m <strong className="text-foreground">Emmanuel Agboola</strong>, a
+                results-oriented <strong className="text-foreground">Frontend Engineer</strong>{" "}
+                with over five years of experience crafting high-performance, scalable web
+                applications. My focus is delivering exceptional user experiences through
+                technical excellence and strategic optimization.
               </p>
-              <p className="text-lg leading-relaxed">
-                Throughout my career, I have consistently driven measurable impact, including improving 
-                user engagement by <strong>35%</strong> and reducing page load times by <strong>40%</strong> 
-                through modern architectural patterns and performance tuning.
+              <p>
+                Across my career I&apos;ve shipped{" "}
+                <strong className="text-foreground">13+ production projects</strong> spanning{" "}
+                <strong className="text-foreground">seven industries</strong> — from
+                editorial photography platforms and art galleries to marketplaces,
+                e-commerce storefronts, real estate investment tools, and education.
+                Along the way I&apos;ve improved user engagement by{" "}
+                <strong className="text-foreground">35%</strong> and reduced page load
+                times by <strong className="text-foreground">40%</strong> through modern
+                architecture and performance tuning.
               </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-3">Core Expertise</h2>
-              <div className="flex flex-wrap gap-2">
-                {["React", "Next.js", "TypeScript", "JavaScript", "Redux", "React Query", "Tailwind CSS", "PHP", "Git"].map((skill) => (
-                  <span key={skill} className="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-sm font-medium">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-3">Education</h2>
-              <p className="font-medium">B.Tech Computer Science</p>
-              <p className="text-muted-foreground">Federal University of Technology, Akure</p>
-            </section>
+              <p>
+                I bridge design and engineering with pixel-perfect interfaces, robust
+                API layers, and custom CMS and payment integrations — and I care just as
+                much about the business outcome as the code behind it.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button asChild>
+                <Link href="/project">
+                  Explore my work
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <a href="/Emmanuel_Agboola_CV1.pdf" download>
+                  <Download className="mr-2 h-4 w-4" />
+                  Download résumé
+                </a>
+              </Button>
+            </div>
           </div>
 
-          <div className="space-y-8">
-            <h2 className="text-2xl font-semibold mb-4">Professional Experience</h2>
-            
-            <div className="border-l-2 border-gray-200 dark:border-gray-700 pl-6 space-y-8">
-              <div className="relative">
-                <div className="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-black dark:bg-white" />
-                <h3 className="text-xl font-bold">Fullstack Engineer</h3>
-                <p className="text-sm font-medium text-muted-foreground">OA Stores | June 2023 – Present</p>
-                <ul className="mt-3 space-y-2 list-disc list-inside">
-                  <li>Engineered e-commerce solutions using PHP, driving 500+ eBook sales.</li>
-                  <li>Optimized performance and visual identity, significantly boosting user retention.</li>
-                  <li>Collaborated on feature roadmaps to align technical builds with business growth.</li>
-                </ul>
-              </div>
-
-              <div className="relative">
-                <div className="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-gray-300 dark:bg-gray-600" />
-                <h3 className="text-xl font-bold">Frontend Engineer</h3>
-                <p className="text-sm font-medium text-muted-foreground">Peregrine | Jan 2023 – Nov 2023</p>
-                <ul className="mt-3 space-y-2 list-disc list-inside">
-                  <li>Architected scalable UI components and integrated complex third-party APIs.</li>
-                  <li>Spearheaded performance optimization initiatives across core product modules.</li>
-                </ul>
-              </div>
-
-              <div className="relative">
-                <div className="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-gray-300 dark:bg-gray-600" />
-                <h3 className="text-xl font-bold">Frontend Engineer</h3>
-                <p className="text-sm font-medium text-muted-foreground">Pronact | June 2022 – Present</p>
-                <ul className="mt-3 space-y-2 list-disc list-inside">
-                  <li>Bridge the gap between design and engineering by implementing pixel-perfect interfaces.</li>
-                  <li>Developed robust API integration layers for seamless data flow and application stability.</li>
-                </ul>
-              </div>
+          <div className="rounded-2xl border border-border bg-muted/30 p-6 space-y-5">
+            <h2 className="text-lg font-semibold">At a glance</h2>
+            <div className="grid grid-cols-2 gap-4">
+              {stats.map((stat) => (
+                <div key={stat.label} className="rounded-xl bg-background border border-border p-4">
+                  <div className="text-2xl font-bold">{stat.value}</div>
+                  <p className="mt-1 text-xs text-muted-foreground leading-snug">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-xl bg-background border border-border p-4">
+              <p className="text-sm font-medium">Based in Nigeria · Working globally</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Clients and teams across Canada, the United States, and Nigeria.
+              </p>
             </div>
           </div>
         </div>
+
+        {/* Skills */}
+        <section className="space-y-8">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+              Core expertise
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight">Skills &amp; toolkit</h2>
+          </div>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {skillGroups.map((group) => (
+              <div key={group.title} className="space-y-3">
+                <h3 className="font-semibold">{group.title}</h3>
+                <ul className="space-y-2">
+                  {group.skills.map((skill) => (
+                    <li key={skill} className="flex items-start gap-2 text-sm text-muted-foreground">
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 text-foreground/70 shrink-0" />
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section className="grid lg:grid-cols-[1fr_1.4fr] gap-10">
+          <div className="space-y-6">
+            <div className="space-y-3">
+              <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+                Experience
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight">Where I&apos;ve built</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                Agency, product, and independent work — always close to the user and the
+                business goal.
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-muted/30 p-6 space-y-2">
+              <h3 className="font-semibold">Education</h3>
+              <p className="text-sm font-medium">B.Tech Computer Science</p>
+              <p className="text-sm text-muted-foreground">
+                Federal University of Technology, Akure
+              </p>
+            </div>
+          </div>
+
+          <div className="border-l-2 border-border pl-6 sm:pl-8 space-y-10">
+            {experience.map((job) => (
+              <div key={`${job.role}-${job.company}`} className="relative">
+                <div
+                  className={`absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full border-2 border-background ${
+                    job.current ? "bg-foreground" : "bg-muted-foreground/40"
+                  }`}
+                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-xl font-bold">{job.role}</h3>
+                  {job.current && (
+                    <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                      Current
+                    </span>
+                  )}
+                </div>
+                <p className="text-sm font-medium text-muted-foreground mt-1">
+                  {job.company} · {job.period}
+                </p>
+                <ul className="mt-3 space-y-2 text-muted-foreground">
+                  {job.points.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" />
+                      <span className="leading-relaxed">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
       </motion.div>
     </div>
   );
