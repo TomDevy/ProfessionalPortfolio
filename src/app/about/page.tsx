@@ -2,8 +2,8 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Download } from "lucide-react";
-import { experience, skillGroups, stats } from "../../data/profile";
+import { ArrowRight, Bot, CheckCircle2, Download } from "lucide-react";
+import { aiWorkflow, experience, skillGroups, stats } from "../../data/profile";
 import { Button } from "../../components/ui/button";
 
 export default function About() {
@@ -45,7 +45,10 @@ export default function About() {
               <p>
                 I bridge design and engineering with pixel-perfect interfaces, robust
                 API layers, and custom CMS and payment integrations — and I care just as
-                much about the business outcome as the code behind it.
+                much about the business outcome as the code behind it. I also use{" "}
+                <strong className="text-foreground">modern AI tools</strong> deliberately
+                to accelerate prototyping, debugging, and repetitive work, freeing more
+                time for architecture, craft, and excellent delivery.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -105,6 +108,27 @@ export default function About() {
                 </ul>
               </div>
             ))}
+          </div>
+          <div className="rounded-xl border border-border bg-muted/30 p-6 flex flex-col md:flex-row md:items-start gap-4">
+            <div className="w-10 h-10 rounded-lg bg-foreground text-background flex items-center justify-center shrink-0">
+              <Bot className="w-5 h-5" />
+            </div>
+            <div className="space-y-3">
+              <h3 className="font-semibold text-lg">{aiWorkflow.title}</h3>
+              <p className="text-muted-foreground leading-relaxed max-w-3xl">
+                {aiWorkflow.description}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {aiWorkflow.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 

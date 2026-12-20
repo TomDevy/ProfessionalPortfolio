@@ -71,22 +71,23 @@ export default function Hero() {
         className="relative z-10 space-y-7 max-w-3xl px-6"
       >
         <div className="space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 backdrop-blur px-3 py-1 text-xs font-medium text-muted-foreground">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            Available for select projects &amp; roles
+          <div className="flex flex-col items-center gap-4">
+            <Image
+              src="/Emma-profile.webp"
+              alt="Emmanuel Agboola"
+              width={128}
+              height={128}
+              className="w-28 h-28 rounded-full mx-auto object-cover ring-4 ring-muted"
+              priority
+            />
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 backdrop-blur px-3 py-1 text-xs font-medium text-muted-foreground">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              Open to senior frontend roles &amp; select projects
+            </div>
           </div>
-
-          <Image
-            src="/Emma-profile.webp"
-            alt="Emmanuel Agboola"
-            width={128}
-            height={128}
-            className="w-28 h-28 rounded-full mx-auto object-cover ring-4 ring-muted"
-            priority
-          />
 
           <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             Frontend Engineer · 5+ Years · 7 Industries

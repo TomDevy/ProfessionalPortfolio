@@ -28,6 +28,19 @@ export const skillGroups = [
   },
 ];
 
+export const aiWorkflow = {
+  title: "AI-accelerated, quality-obsessed",
+  description:
+    "I use modern AI tools deliberately and responsibly — for faster prototyping, smarter debugging, and automating repetitive work — so more of my time goes into architecture, craft, and shipping excellent results. AI helps me move faster; human judgment makes sure the output is right.",
+  skills: [
+    "AI pair programming",
+    "Rapid prototyping",
+    "Prompt engineering",
+    "Automated code review & testing",
+    "Workflow automation",
+  ],
+};
+
 export const experience = [
   {
     role: "Fullstack Engineer",

@@ -1,8 +1,8 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { Code2, Server, Sparkles, Zap } from "lucide-react";
-import { skillGroups } from "../../data/profile";
+import { Bot, Code2, Server, Sparkles, Zap } from "lucide-react";
+import { aiWorkflow, skillGroups } from "../../data/profile";
 
 const iconMap = {
   code: Code2,
@@ -61,6 +61,33 @@ export default function Expertise() {
             );
           })}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-4 rounded-xl border border-border bg-muted/30 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center gap-6"
+        >
+          <div className="w-12 h-12 rounded-lg bg-foreground text-background flex items-center justify-center shrink-0">
+            <Bot className="w-6 h-6" />
+          </div>
+          <div className="flex-1 space-y-2">
+            <h3 className="text-lg font-semibold">{aiWorkflow.title}</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
+              {aiWorkflow.description}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-1.5 lg:max-w-xs">
+            {aiWorkflow.skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-muted-foreground"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
