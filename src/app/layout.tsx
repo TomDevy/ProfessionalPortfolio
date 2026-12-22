@@ -1,38 +1,139 @@
 import React from "react";
 import { ReactNode } from "react";
+import type { Metadata, Viewport } from "next";
 import "../styles/index.css";
 import { Navbar } from "../components/layout/navbar";
 import { Footer } from "../components/layout/footer";
 import { Toaster } from "../components/ui/toaster";
-import { Metadata } from "next/dist/lib/metadata/types/metadata-interface";
+import {
+  ogImage,
+  siteDescription,
+  siteName,
+  siteTitle,
+  siteUrl,
+  socialLinks,
+} from "../data/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Emmanuel Agboola — Frontend Engineer",
-    template: "%s | Emmanuel Agboola",
+    default: siteTitle,
+    template: `%s | ${siteName}`,
   },
-  description:
-    "Frontend Engineer with 5+ years of experience building high-performance, scalable web applications across seven industries. React, Next.js, TypeScript, and fullstack delivery.",
+  description: siteDescription,
+  applicationName: siteName,
+  category: "technology",
+  creator: siteName,
+  publisher: siteName,
   keywords: [
     "Emmanuel Agboola",
     "Frontend Engineer",
+    "Frontend Developer",
     "React Developer",
     "Next.js Developer",
-    "TypeScript",
+    "TypeScript Developer",
+    "Tailwind CSS",
     "Web Developer",
-    "Portfolio",
+    "Fullstack Engineer",
+    "Frontend Portfolio",
+    "Nigeria Frontend Engineer",
   ],
-  authors: [{ name: "Emmanuel Agboola" }],
-  openGraph: {
-    title: "Emmanuel Agboola — Frontend Engineer",
-    description:
-      "5+ years of experience shipping high-performance web products across seven industries.",
-    type: "website",
-    siteName: "Emmanuel Agboola",
+  authors: [{ name: siteName, url: siteUrl }],
+  alternates: {
+    canonical: "/",
   },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    siteName,
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage.url],
+    creator: "@Tom_Agboola",
+    site: "@Tom_Agboola",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  manifest: "/site.webmanifest",
   icons: {
-    icon: ["/favicon.ico?v=4"],
-    apple: ["/apple-touch-icon.png?v=4"],
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/favicon.ico"],
+  },
+  other: {
+    "profile:first_name": "Emmanuel",
+    "profile:last_name": "Agboola",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light",
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteName,
+  url: siteUrl,
+  image: `${siteUrl}${ogImage.url}`,
+  jobTitle: "Frontend Engineer",
+  description: siteDescription,
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "JavaScript",
+    "Tailwind CSS",
+    "Framer Motion",
+    "PHP",
+    "Web Performance",
+    "E-commerce",
+    "Content Management Systems",
+  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Federal University of Technology, Akure",
+  },
+  sameAs: [socialLinks.github, socialLinks.linkedin, socialLinks.x],
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  url: siteUrl,
+  description: siteDescription,
+  inLanguage: "en",
+  author: {
+    "@type": "Person",
+    name: siteName,
+    url: siteUrl,
   },
 };
 
@@ -40,6 +141,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className="min-h-screen flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([personSchema, websiteSchema]),
+          }}
+        />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

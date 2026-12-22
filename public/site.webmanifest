@@ -1,0 +1,22 @@
+{
+  "name": "Emmanuel Agboola — Frontend Engineer",
+  "short_name": "Emmanuel A.",
+  "description": "Frontend Engineer with 5+ years of experience building high-performance web products across seven industries.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
