@@ -1,6 +1,19 @@
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://emmanuelagboola.com"
-).replace(/\/$/, "");
+function normalizeSiteUrl(value: string) {
+  const url = new URL(value);
+
+  // Vercel currently serves the site on www and 308-redirects the apex domain
+  // there. Keep canonical/OG/sitemap URLs on the URL that actually returns 200
+  // so Google never sees a canonical pointing at a redirect.
+  if (url.hostname === "emmanuelagboola.com") {
+    url.hostname = "www.emmanuelagboola.com";
+  }
+
+  return url.origin;
+}
+
+export const siteUrl = normalizeSiteUrl(
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.emmanuelagboola.com",
+);
 
 export const siteName = "Emmanuel Agboola";
 
