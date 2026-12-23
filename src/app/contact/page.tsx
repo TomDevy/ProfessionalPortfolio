@@ -86,11 +86,20 @@ export default function ContactPage() {
             </p>
           </div>
           <div className="text-sm text-muted-foreground space-y-1">
+            <p>
+              Email:{" "}
+              <a
+                href="mailto:agboolaemmanuel524@gmail.com"
+                className="font-medium text-foreground underline underline-offset-4"
+              >
+                agboolaemmanuel524@gmail.com
+              </a>
+            </p>
             <p>Prefer social? Reach out on{" "}
               <a
                 href="https://www.linkedin.com/in/emmanuel-agboola-tom"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="font-medium text-foreground underline underline-offset-4"
               >
                 LinkedIn
@@ -99,7 +108,7 @@ export default function ContactPage() {
               <a
                 href="https://x.com/Tom_Agboola"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="font-medium text-foreground underline underline-offset-4"
               >
                 X

@@ -17,14 +17,14 @@ export const skillGroups = [
     skills: ["Tailwind CSS", "Framer Motion", "Responsive Design", "Accessibility", "Design Systems"],
   },
   {
-    title: "Backend & Content",
+    title: "Backend & Data",
     icon: "server",
-    skills: ["PHP", "REST APIs", "Custom CMS", "Authentication Flows", "Database Design"],
+    skills: ["PHP", "Node.js", "Supabase", "Firebase", "MySQL", "REST APIs"],
   },
   {
     title: "Commerce & Delivery",
     icon: "zap",
-    skills: ["Stripe", "Booking Systems", "E-commerce", "Performance Optimization", "Git & CI"],
+    skills: ["Stripe", "Paystack", "Checkout & Booking Flows", "Custom CMS", "WordPress & Plugins", "Performance Optimization"],
   },
 ];
 
@@ -43,34 +43,24 @@ export const aiWorkflow = {
 
 export const experience = [
   {
-    role: "Fullstack Engineer",
-    company: "OA Stores",
-    period: "June 2023 – Present",
+    role: "Frontend Software Engineer (Contract)",
+    company: "Dootling — E-Commerce SaaS Platform",
+    period: "Dec 2025 – Present",
     current: true,
     points: [
-      "Engineered e-commerce solutions using PHP, driving 500+ eBook sales.",
-      "Optimized performance and visual identity, significantly boosting user retention.",
-      "Collaborated on feature roadmaps to align technical builds with business growth.",
+      "Engineered a multi-currency discount and coupon engine powering promotional campaigns across all merchant storefronts.",
+      "Built a CartCheckoutDrawer with Stripe payment-method-aware fees and shipping integration, cutting checkout friction significantly.",
+      "Developed a two-tier KYC system, gifting flow, and dynamic theme customisation across 15+ storefronts, and shipped a Stripe + Paystack extensions marketplace.",
     ],
   },
   {
-    role: "Frontend Engineer",
-    company: "Peregrine",
-    period: "Jan 2023 – Nov 2023",
-    current: false,
-    points: [
-      "Architected scalable UI components and integrated complex third-party APIs.",
-      "Spearheaded performance optimization initiatives across core product modules.",
-    ],
-  },
-  {
-    role: "Frontend Engineer",
-    company: "Pronact Technologies",
-    period: "June 2022 – Present",
+    role: "Full-Stack Software Engineer (Contract)",
+    company: "Design Agency — WordPress & Next.js Projects",
+    period: "Mar 2025 – Present",
     current: true,
     points: [
-      "Bridge the gap between design and engineering by implementing pixel-perfect interfaces.",
-      "Developed robust API integration layers for seamless data flow and application stability.",
+      "Built and maintained AIO Booking Bridge, a WordPress plugin integrating Next.js frontends with WPForms, Google Sheets, and a three-tier email fallback pipeline.",
+      "Diagnosed and eliminated a recurring Microsoft Outlook OAuth disconnection bug tied to Azure token expiry, and built responsive WordPress and Next.js websites.",
     ],
   },
   {
@@ -79,8 +69,28 @@ export const experience = [
     period: "2021 – Present",
     current: true,
     points: [
-      "Partnered with studios, agencies, and founders across 7 industries to ship 13+ production projects.",
-      "Led end-to-end delivery — architecture, UI engineering, CMS setup, payments, and launch — for clients in Canada, the US, and Nigeria.",
+      "Partnered with studios, agencies, and founders across seven industries to ship 13+ production projects, owning delivery end-to-end.",
+      "Built and shipped platforms including BOD Studios, Studio89, and BlueFixx — editorial photography bookings, an art gallery archive, and a three-sided home-services marketplace.",
+    ],
+  },
+  {
+    role: "Frontend Software Engineer",
+    company: "Pronact Inc.",
+    period: "June 2022 – Present",
+    current: true,
+    points: [
+      "Bridge the gap between design and engineering by implementing pixel-perfect interfaces.",
+      "Built reusable React components and integrated REST APIs across multiple product features through the full lifecycle.",
+    ],
+  },
+  {
+    role: "Frontend Software Engineer",
+    company: "Peregrine Falcon Messenger",
+    period: "Jan 2023 – Nov 2023",
+    current: false,
+    points: [
+      "Delivered all UI screens from design specs and collaborated with backend and QA teams.",
+      "Conducted cross-browser testing via BrowserStack and supported the web application post-launch.",
     ],
   },
 ];

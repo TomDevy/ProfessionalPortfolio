@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 const footerLinks = [
   { href: "/", label: "Home" },
@@ -41,9 +41,16 @@ export function Footer() {
 
           <div className="flex items-center gap-2">
             <a
+              href="mailto:agboolaemmanuel524@gmail.com"
+              aria-label="Email"
+              className="p-2 rounded-lg hover:bg-muted transition-colors"
+            >
+              <Mail className="w-5 h-5" />
+            </a>
+            <a
               href="https://github.com/TomDevy/"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer me"
               aria-label="GitHub"
               className="p-2 rounded-lg hover:bg-muted transition-colors"
             >
@@ -52,7 +59,7 @@ export function Footer() {
             <a
               href="https://www.linkedin.com/in/emmanuel-agboola-tom"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer me"
               aria-label="LinkedIn"
               className="p-2 rounded-lg hover:bg-muted transition-colors"
             >
@@ -61,7 +68,7 @@ export function Footer() {
             <a
               href="https://x.com/Tom_Agboola"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer me"
               aria-label="X (Twitter)"
               className="p-2 rounded-lg hover:bg-muted transition-colors"
             >

@@ -102,23 +102,23 @@ export const projects: Project[] = [
   {
     title: "Vesspor — Real Estate Investment Platform",
     description:
-      "A modern platform enabling individuals to invest in real estate properties seamlessly, with clear opportunity listings and a frictionless investor experience.",
+      "Democratises real estate investment by letting users co-own properties and earn rental income — built end-to-end from property exploration and investment flow to authentication.",
     image: "/vesspor.jpg",
     githubUrl: "",
     liveUrl: "https://vesspor.com",
     category: "Real Estate",
-    tech: ["Next.js", "TypeScript", "React Query", "Tailwind CSS"],
+    tech: ["Next.js", "Tailwind CSS", "Redux", "JWT"],
     featured: true,
   },
   {
-    title: "Dootling — E-commerce Marketplace",
+    title: "Dootling — E-Commerce SaaS Platform",
     description:
-      "A collaborative e-commerce marketplace web application focused on smooth discovery, seller storefronts, and a reliable buying experience.",
+      "A multi-tenant e-commerce SaaS platform with a multi-currency discount engine, payment-aware checkout and shipping, two-tier KYC, gifting flows, 15+ storefront themes, and a Stripe + Paystack extensions marketplace.",
     image: "/dootling.com.png",
     githubUrl: "",
     liveUrl: "https://dootling.com",
     category: "Marketplace",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "REST APIs"],
+    tech: ["Next.js", "React", "TypeScript", "Stripe", "Paystack"],
     featured: true,
   },
   {
@@ -155,22 +155,22 @@ export const projects: Project[] = [
   {
     title: "OA Academy — Digital Art Academy",
     description:
-      "An engaging platform for a digital artist's mentorship academy, with class schedules, resources, and curated sessions for aspiring creatives.",
+      "A learning platform with class sessions, curriculum access, a private class system, an admin dashboard for content management, and secure student access.",
     image: "/OA Academy.jpeg",
     githubUrl: "",
     liveUrl: "https://academy.olamide.ng/",
     category: "Education",
-    tech: ["Next.js", "PHP", "Tailwind CSS"],
+    tech: ["Next.js", "PHP / MySQL", "Custom CMS"],
   },
   {
     title: "All In One Home Inspections — Booking Website",
     description:
-      "A modern website for a U.S.-based home inspection company, featuring online booking, service details, and a seamless, trust-building user experience.",
+      "A booking and scheduling platform for residential and commercial property inspections, with automated pricing based on property size and a seamless customer experience.",
     image: "/All in One Home Inspection.jpeg",
     githubUrl: "",
     liveUrl: "https://www.allinonehomeinspections.com/",
     category: "Professional Services",
-    tech: ["Next.js", "TypeScript", "Booking Systems"],
+    tech: ["Next.js", "REST APIs", "Responsive UI"],
   },
   {
     title: "Blaze Brand Limited — Migration Agency Website",

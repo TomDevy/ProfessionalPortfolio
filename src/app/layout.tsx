@@ -59,6 +59,9 @@ export const metadata: Metadata = {
     creator: "@Tom_Agboola",
     site: "@Tom_Agboola",
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   robots: {
     index: true,
     follow: true,
@@ -99,22 +102,40 @@ export const viewport: Viewport = {
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${siteUrl}/#person`,
   name: siteName,
+  alternateName: ["Emmanuel A.", "TomDevy"],
   url: siteUrl,
-  image: `${siteUrl}${ogImage.url}`,
+  image: `${siteUrl}/apple-touch-icon.png`,
   jobTitle: "Frontend Engineer",
   description: siteDescription,
+  email: "mailto:agboolaemmanuel524@gmail.com",
+  telephone: "+2348106622256",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Akure",
+    addressCountry: "NG",
+  },
   knowsAbout: [
     "React",
     "Next.js",
     "TypeScript",
     "JavaScript",
     "Tailwind CSS",
+    "Redux",
+    "React Query",
     "Framer Motion",
     "PHP",
+    "Node.js",
+    "Supabase",
+    "MySQL",
+    "Stripe",
+    "Paystack",
+    "WordPress",
     "Web Performance",
     "E-commerce",
     "Content Management Systems",
+    "AI-assisted development",
   ],
   alumniOf: {
     "@type": "CollegeOrUniversity",
@@ -126,14 +147,16 @@ const personSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
   name: siteName,
   url: siteUrl,
   description: siteDescription,
   inLanguage: "en",
   author: {
-    "@type": "Person",
-    name: siteName,
-    url: siteUrl,
+    "@id": `${siteUrl}/#person`,
+  },
+  publisher: {
+    "@id": `${siteUrl}/#person`,
   },
 };
 

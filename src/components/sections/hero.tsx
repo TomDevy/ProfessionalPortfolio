@@ -127,7 +127,7 @@ export default function Hero() {
             whileTap={{ scale: 0.95 }}
             href="https://github.com/TomDevy/"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer me"
             aria-label="GitHub"
             className="p-2.5 rounded-lg hover:bg-muted transition"
           >
@@ -139,7 +139,7 @@ export default function Hero() {
             whileTap={{ scale: 0.95 }}
             href="https://www.linkedin.com/in/emmanuel-agboola-tom"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer me"
             aria-label="LinkedIn"
             className="p-2.5 rounded-lg hover:bg-muted transition"
           >
@@ -151,7 +151,7 @@ export default function Hero() {
             whileTap={{ scale: 0.95 }}
             href="https://x.com/Tom_Agboola"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer me"
             aria-label="X (Twitter)"
             className="p-2.5 rounded-lg hover:bg-muted transition"
           >
