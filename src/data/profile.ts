@@ -45,8 +45,8 @@ export const experience = [
   {
     role: "Frontend Software Engineer (Contract)",
     company: "Dootling — E-Commerce SaaS Platform",
-    period: "Dec 2025 – Present",
-    current: true,
+    period: "Dec 2025 – Jun 2026",
+    current: false,
     points: [
       "Engineered a multi-currency discount and coupon engine powering promotional campaigns across all merchant storefronts.",
       "Built a CartCheckoutDrawer with Stripe payment-method-aware fees and shipping integration, cutting checkout friction significantly.",
@@ -76,8 +76,8 @@ export const experience = [
   {
     role: "Frontend Software Engineer",
     company: "Pronact Inc.",
-    period: "June 2022 – Present",
-    current: true,
+    period: "Jun 2022 – Jan 2025",
+    current: false,
     points: [
       "Bridge the gap between design and engineering by implementing pixel-perfect interfaces.",
       "Built reusable React components and integrated REST APIs across multiple product features through the full lifecycle.",
